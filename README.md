@@ -1,2 +1,2 @@
 # week-4-llm
-this is my submission
+this is a better chatbot
