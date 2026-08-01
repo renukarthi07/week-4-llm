@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Essay Helper Agents</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">3-agent essay helper</p>
+          <h1>Build a strong essay with a team of AI helpers</h1>
+          <p class="hero-copy">
+            Agent 1 picks kid-friendly ideas, Agent 2 writes the essay draft,
+            and Agent 3 polishes the final result after your approval.
+          </p>
+        </div>
+      </header>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Agent 1 · Idea Generator</h2>
+          <p>Choose a persona for the essay topics.</p>
+        </div>
+        <div class="controls">
+          <label for="audience">Pick a topic style</label>
+          <select id="audience">
+            <option value="boys">Boys</option>
+            <option value="girls">Girls</option>
+            <option value="both">Both</option>
+          </select>
+          <button id="topicButton">Generate topic ideas</button>
+        </div>
+        <div id="topicList" class="topic-grid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Agent 2 · Essay Draft Builder</h2>
+          <p>Drafts the essay once you choose a topic.</p>
+        </div>
+        <div id="agent2Status" class="status-card">
+          <strong>Status:</strong> Waiting for a topic.
+        </div>
+        <div class="progress-row">
+          <div class="progress-bar"><div id="agent2Progress" class="progress-fill"></div></div>
+          <span id="agent2Percent">0%</span>
+        </div>
+        <div class="draft-actions">
+          <button id="draftButton" disabled>Write the essay draft</button>
+          <button id="reviseButton" disabled>Ask for a revision</button>
+        </div>
+        <textarea id="revisionNote" placeholder="Optional: tell Agent 2 how to improve the essay"></textarea>
+        <div id="essayDraft" class="essay-box"></div>
+        <div class="approval-actions">
+          <button id="approveButton" disabled>Approve draft</button>
+          <button id="resetButton">Start over</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <h2>Agent 3 · Final Polish</h2>
+          <p>Fixes spelling and makes the essay smoother after your approval.</p>
+        </div>
+        <div id="agent3Status" class="status-card">
+          <strong>Status:</strong> Waiting for Agent 2 to finish.
+        </div>
+        <div class="progress-row">
+          <div class="progress-bar"><div id="agent3Progress" class="progress-fill"></div></div>
+          <span id="agent3Percent">0%</span>
+        </div>
+        <div id="finalEssay" class="essay-box"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
